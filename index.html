@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Map – Privacy Policy / Gizlilik Politikası</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0e0e13;
+      --surface: #16161f;
+      --border: #2a2a3a;
+      --accent: #f0c060;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(240,192,96,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,192,96,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .logo-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+    }
+
+    .logo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .logo-title span { color: var(--accent); }
+
+    .doc-label {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    /* Lang switcher */
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0e0e13;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Content sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .section:hover { border-color: rgba(240,192,96,0.3); }
+
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.8;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .section p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .section ul li {
+      padding: 4px 0 4px 20px;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    /* Updated date */
+    .meta {
+      text-align: center;
+      margin-bottom: 32px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: rgba(240,192,96,0.06);
+      border: 1px solid rgba(240,192,96,0.2);
+      border-radius: var(--radius);
+      padding: 24px 32px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .contact-box p { color: var(--muted); margin-bottom: 8px; }
+    .contact-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-box a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: var(--border);
+      letter-spacing: 1px;
+    }
+
+    /* Lang content */
+    .lang-content { display: none; }
+    .lang-content.visible { display: block; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <span class="logo-letter">W</span>
+    <div class="logo-title">Word <span>Map</span></div>
+    <span class="doc-label">Privacy Policy · Gizlilik Politikası</span>
+  </header>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('tr')">Türkçe</button>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="lang-content visible" id="lang-en">
+
+    <div class="meta">Last updated: June 2025</div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Introduction</h2>
+      <p>Word Map ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Information We Collect</h2>
+      <p>We may collect the following information:</p>
+      <ul>
+        <li>Account information (name, email, profile photo) when you sign in with Google or Apple</li>
+        <li>Game data (score, level, coins, wins) to track your progress</li>
+        <li>Anonymous usage data to improve app performance</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>How We Use Your Information</h2>
+      <ul>
+        <li>To create and manage your account</li>
+        <li>To save your game progress and display it on the leaderboard</li>
+        <li>To improve the app experience</li>
+        <li>To send important service-related notifications</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Third-Party Services</h2>
+      <p>We use the following third-party services:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Firebase (Google)</strong> – authentication and database storage</li>
+        <li><strong style="color:var(--text)">Google Sign-In</strong> – optional account login</li>
+        <li><strong style="color:var(--text)">Apple Sign-In</strong> – optional account login (iOS only)</li>
+      </ul>
+      <p>These services have their own privacy policies and data practices.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Data Retention & Deletion</h2>
+      <p>Your data is stored securely in Firebase. You may request deletion of your account and all associated data at any time by contacting us. Guest accounts are not stored permanently.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Children's Privacy</h2>
+      <p>Word Map is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal data, please contact us immediately.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>Your Rights</h2>
+      <ul>
+        <li>Access the personal data we hold about you</li>
+        <li>Request correction or deletion of your data</li>
+        <li>Withdraw consent at any time by deleting your account</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. We will notify you of any significant changes by updating the date at the top of this page.</p>
+    </div>
+
+    <div class="contact-box">
+      <p>Questions about this Privacy Policy?</p>
+      <a href="mailto:info@i-novaria.com">info@i-novaria.com</a>
+    </div>
+
+  </div>
+
+  <!-- TÜRKÇE -->
+  <div class="lang-content" id="lang-tr">
+
+    <div class="meta">Son güncelleme: Haziran 2025</div>
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Giriş</h2>
+      <p>Word Map ("biz" veya "uygulama") olarak gizliliğinizi korumayı taahhüt ediyoruz. Bu Gizlilik Politikası, mobil uygulamamızı kullandığınızda bilgilerinizi nasıl topladığımızı, kullandığımızı ve koruduğumuzu açıklamaktadır.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Topladığımız Bilgiler</h2>
+      <p>Aşağıdaki bilgileri toplayabiliriz:</p>
+      <ul>
+        <li>Google veya Apple ile giriş yaptığınızda hesap bilgileri (ad, e-posta, profil fotoğrafı)</li>
+        <li>İlerlemenizi takip etmek için oyun verileri (skor, seviye, coin, galibiyet)</li>
+        <li>Uygulama performansını iyileştirmek için anonim kullanım verileri</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>Bilgilerinizi Nasıl Kullanıyoruz</h2>
+      <ul>
+        <li>Hesabınızı oluşturmak ve yönetmek için</li>
+        <li>Oyun ilerlemenizi kaydetmek ve liderboard'da göstermek için</li>
+        <li>Uygulama deneyimini iyileştirmek için</li>
+        <li>Önemli hizmet bildirimlerini göndermek için</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>Üçüncü Taraf Hizmetler</h2>
+      <p>Aşağıdaki üçüncü taraf hizmetleri kullanmaktayız:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Firebase (Google)</strong> – kimlik doğrulama ve veritabanı depolama</li>
+        <li><strong style="color:var(--text)">Google Sign-In</strong> – isteğe bağlı hesap girişi</li>
+        <li><strong style="color:var(--text)">Apple Sign-In</strong> – isteğe bağlı hesap girişi (yalnızca iOS)</li>
+      </ul>
+      <p>Bu hizmetlerin kendi gizlilik politikaları bulunmaktadır.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Veri Saklama ve Silme</h2>
+      <p>Verileriniz Firebase'de güvenli şekilde saklanır. Hesabınızın ve tüm ilgili verilerinizin silinmesini istediğinizde bizimle iletişime geçebilirsiniz. Misafir hesapları kalıcı olarak saklanmaz.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Çocukların Gizliliği</h2>
+      <p>Word Map, 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz. Bir çocuğun bize kişisel veri sağladığını düşünüyorsanız lütfen derhal bizimle iletişime geçin.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-num">07</div>
+      <h2>Haklarınız</h2>
+      <ul>
+        <li>Hakkınızda tuttuğumuz kişisel verilere erişim</li>
+        <li>Verilerinizin düzeltilmesini veya silinmesini talep etme</li>
+        <li>Hesabınızı silerek istediğiniz zaman onayı geri çekme</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">08</div>
+      <h2>Politika Değişiklikleri</h2>
+      <p>Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Önemli değişiklikler olduğunda bu sayfanın üst kısmındaki tarihi güncelleyerek sizi bilgilendireceğiz.</p>
+    </div>
+
+    <div class="contact-box">
+      <p>Bu Gizlilik Politikası hakkında sorularınız mı var?</p>
+      <a href="mailto:info@i-novaria.com">info@i-novaria.com</a>
+    </div>
+
+  </div>
+
+  <footer>© 2025 Word Map · Innovaria Studio</footer>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('visible'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('visible');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
